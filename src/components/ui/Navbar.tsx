@@ -1,5 +1,4 @@
-
-'use client'
+"use client";
 import { LogOut, Moon, Settings, Sun, User } from "lucide-react";
 import Link from "next/link";
 import React from "react";
@@ -20,11 +19,11 @@ import { useAuth } from "@/context/AuthContext";
 export const Navbar = () => {
   const { setTheme } = useTheme();
   const { user, logout } = useAuth();
-  
+
   return (
     <nav className="p-4 flex items-center justify-between">
       {/* LEFT */}
-      <SidebarTrigger/>
+      <SidebarTrigger />
       {/* RIGHT */}
       <div className="flex items-center gap-4">
         <Link href="/dashboard">Dashboard</Link>
@@ -58,12 +57,16 @@ export const Navbar = () => {
                   src="https://t4.ftcdn.net/jpg/02/66/72/41/240_F_266724172_Iy8gdKgMa7XmrhYYxLCxyhx6J7070Pr8.jpg"
                   alt={user.name}
                 />
-                <AvatarFallback>{user.name.substring(0, 2).toUpperCase()}</AvatarFallback>
+                <AvatarFallback>
+                  {user.name.substring(0, 2).toUpperCase()}
+                </AvatarFallback>
               </Avatar>
             </DropdownMenuTrigger>
             <DropdownMenuContent sideOffset={10}>
               <DropdownMenuLabel>{user.name}</DropdownMenuLabel>
-              <DropdownMenuLabel className="text-xs text-muted-foreground">{user.email}</DropdownMenuLabel>
+              <DropdownMenuLabel className="text-xs text-muted-foreground">
+                {user.email}
+              </DropdownMenuLabel>
               <DropdownMenuSeparator />
               <DropdownMenuItem>
                 <User className="h-[1.2rem] w-[1.2rem] mr-2" /> Profile
@@ -91,4 +94,3 @@ export const Navbar = () => {
     </nav>
   );
 };
- 
