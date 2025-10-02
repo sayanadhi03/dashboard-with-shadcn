@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 
-export async function GET(req: Request) {
+export async function GET() {
   // Create a response
   const response = NextResponse.json({ 
     success: true
