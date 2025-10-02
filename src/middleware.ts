@@ -26,7 +26,7 @@ export async function middleware(request: NextRequest) {
       
       // If the token is valid, redirect to dashboard
       return NextResponse.redirect(new URL('/dashboard', request.url));
-    } catch (error) {
+    } catch {
       // If token verification fails, let them access the auth routes
       // This covers expired or invalid tokens
     }
@@ -36,5 +36,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: [...protectedRoutes, ...authRoutes],
+  matcher: ['/dashboard', '/login', '/signup'],
 };
