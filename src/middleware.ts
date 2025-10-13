@@ -24,8 +24,8 @@ export async function middleware(request: NextRequest) {
       const secret = new TextEncoder().encode(process.env.JWT_SECRET as string);
       await jwtVerify(token, secret);
       
-      // If the token is valid, redirect to dashboard
-      return NextResponse.redirect(new URL('/dashboard', request.url));
+      // If the token is valid, redirect to main page
+      return NextResponse.redirect(new URL('/', request.url));
     } catch {
       // If token verification fails, let them access the auth routes
       // This covers expired or invalid tokens
